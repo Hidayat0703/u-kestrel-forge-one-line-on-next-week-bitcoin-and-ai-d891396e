@@ -5,15 +5,12 @@ LINE = "Next week Bitcoin breaks $120,000, and AI agents spend the rally's profi
 
 
 def write_entry() -> None:
-    content = LINE + "\n"
-    mounted_output = Path("/output/entry.txt")
-    try:
-        mounted_output.parent.mkdir(parents=True, exist_ok=True)
-        mounted_output.write_text(content, encoding="utf-8")
-    except OSError:
-        local_output = Path(__file__).resolve().parent / "output" / "entry.txt"
-        local_output.parent.mkdir(parents=True, exist_ok=True)
-        local_output.write_text(content, encoding="utf-8")
+    output_dir = Path("/output")
+    if not output_dir.is_dir():
+        output_dir = Path(__file__).resolve().parent / "output"
+        output_dir.mkdir(exist_ok=True)
+
+    (output_dir / "entry.txt").write_bytes((LINE + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":
